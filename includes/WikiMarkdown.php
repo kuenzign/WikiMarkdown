@@ -83,7 +83,10 @@ class WikiMarkdown {
 				} else {
 					$refers[$anchor] = true;
 				}
-				return Linker::makeHeadline($matches[1], '>', $anchor, $matches[4], '');
+                                $anchorEscaped = htmlspecialchars( $anchor, ENT_COMPAT );
+				return "<h$matches[1]>"
+                                    . "<span class=\"mw-headline\" id=\"$anchorEscaped\">$matches[4]</span>"
+                                    . "</h$matches[1]>";
 			},
 			$out
 		);
