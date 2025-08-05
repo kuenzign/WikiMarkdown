@@ -1,5 +1,8 @@
 <?php
 
+use MediaWiki\ResourceLoader\FileModule as ResourceLoaderFileModule;
+use MediaWiki\ResourceLoader\Context as ResourceLoaderContext;
+
 class ResourceLoaderWikiMarkdownVisualEditorModule extends ResourceLoaderFileModule {
 
 	protected $targets = [ 'desktop', 'mobile' ];

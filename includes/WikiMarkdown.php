@@ -1,5 +1,15 @@
 <?php
 
+use MediaWiki\Parser\Parser;
+use MediaWiki\Parser\Sanitizer;
+use MediaWiki\Linker\Linker;
+use MediaWiki\Registration\ExtensionRegistry;
+use MediaWiki\SyntaxHighlight\SyntaxHighlight;
+use MediaWiki\Html\Html;
+use MediaWiki\Status\Status;
+use MediaWiki\Title\Title;
+use MWException;
+
 class WikiMarkdown {
 
 	/** @var string CSS class for markdown code. */
@@ -83,7 +93,10 @@ class WikiMarkdown {
 				} else {
 					$refers[$anchor] = true;
 				}
-				return Linker::makeHeadline($matches[1], '>', $anchor, $matches[4], '');
+				$level = $matches[1];
+				$html = $matches[4];
+				$anchorEscaped = htmlspecialchars( $anchor, ENT_COMPAT );
+				return "<h$level><span class=\"mw-headline\" id=\"$anchorEscaped\">$html</span></h$level>";
 			},
 			$out
 		);

@@ -1,6 +1,11 @@
 <?php
 
+use MediaWiki\Content\TextContent;
+use MediaWiki\Html\Html;
 use MediaWiki\MediaWikiServices;
+use MediaWiki\Parser\ParserOptions;
+use MediaWiki\Parser\ParserOutput;
+use MediaWiki\Title\Title;
 
 /**
  * Markdown Content Model

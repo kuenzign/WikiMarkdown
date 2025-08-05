@@ -1,5 +1,7 @@
 <?php
 
+use MediaWiki\Content\TextContentHandler;
+
 /**
  * Content handler for the markdown format
  */
