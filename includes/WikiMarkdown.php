@@ -83,11 +83,14 @@ class WikiMarkdown {
 				} else {
 					$refers[$anchor] = true;
 				}
-				return Linker::makeHeadline($matches[1], '>', $anchor, $matches[4], '');
+				// return Linker::makeHeadline($matches[1], '>', $anchor, $matches[4], '');
+				// changed by kurumi
+				return self::makeHeadline($matches[1], '>', $anchor, $matches[4], '');
+
 			},
 			$out
 		);
-		
+
 		// If SyntaxHighlight is loaded, then use it to perform syntax highlighting
 		if ( ExtensionRegistry::getInstance()->isLoaded( 'SyntaxHighlight' ) ) {
 			$out = preg_replace_callback(
@@ -158,7 +161,7 @@ class WikiMarkdown {
 				);
 			}
 		}
-		
+
 		// Allow certain HTML attributes
 		$htmlAttribs = Sanitizer::validateAttributes(
 			$args, array_flip( [ 'style', 'class', 'id', 'dir' ] )
@@ -311,6 +314,30 @@ class WikiMarkdown {
 
 		return true;
 	}
+
+    /**
+     * New added by kurumi
+     * Make a headline for a wikilink (restored from MediaWiki 1.42.5 for compatibility)
+     * @param int $level
+     * @param string $attribs
+     * @param string $anchor
+     * @param string $html
+     * @param string $link
+     * @param bool|string $fallbackAnchor
+     * @return string
+     */
+    public static function makeHeadline( $level, $attribs, $anchor, $html, $link, $fallbackAnchor = false ) {
+        $anchorEscaped = htmlspecialchars( $anchor, ENT_COMPAT );
+        $fallback = '';
+        if ( $fallbackAnchor !== false && $fallbackAnchor !== $anchor ) {
+            $fallbackAnchor = htmlspecialchars( $fallbackAnchor, ENT_COMPAT );
+            $fallback = "<span id=\"$fallbackAnchor\"></span>";
+        }
+        return "<h$level$attribs"
+            . "$fallback<span class=\"mw-headline\" id=\"$anchorEscaped\">$html</span>"
+            . $link
+            . "</h$level>";
+    }
 
 	/**
 	 * @return Parsedown
