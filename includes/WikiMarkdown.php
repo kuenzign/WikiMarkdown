@@ -1,5 +1,8 @@
 <?php
 
+use MediaWiki\Html\Html;
+use MediaWiki\MediaWikiServices;
+
 class WikiMarkdown {
 
 	/** @var string CSS class for markdown code. */
@@ -63,7 +66,7 @@ class WikiMarkdown {
 				// Register link in the output object
 				$parser->getOutput()->addExternalLink($url);
 				// Create an external link
-				return Linker::makeExternalLink($cleanUrl, $text, true, $linkType, $parser->getExternalLinkAttribs($url), $parser->getTitle());
+				return $parser->getLinkRenderer()->makeExternalLink($cleanUrl, $text, true, $linkType, $parser->getExternalLinkAttribs($url));
 			},
 			$out
 		);
@@ -72,7 +75,7 @@ class WikiMarkdown {
 		$refers = [];
 		$out = preg_replace_callback(
 			'/<h([1-6])(\s+id="(.*)")?>(.*)<\/h\1>/isU',
-			function ($matches) use (&$refers) {
+			function ($matches) use (&$refers, $parser) {
 				// Create an anchor id from the heading text or id (if found)
 				$anchor = 'markdown_' . (empty($matches[2]) ? Sanitizer::escapeIdForAttribute($matches[4]) : html_entity_decode($matches[3]));
 				// Ensure that anchors are unique
@@ -83,7 +86,7 @@ class WikiMarkdown {
 				} else {
 					$refers[$anchor] = true;
 				}
-				return Linker::makeHeadline($matches[1], '>', $anchor, $matches[4], '');
+				return $parser->internalParse( str_repeat( '=', $matches[1] ) . ' ' . $matches[4] . ' <span id="' . $anchor . '"></span> ' . str_repeat( '=', $matches[1] ) . "\n", false, false );
 			},
 			$out
 		);
