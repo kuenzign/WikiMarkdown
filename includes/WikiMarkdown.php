@@ -1,5 +1,7 @@
 <?php
 
+use MediaWiki\MediaWikiServices;
+
 class WikiMarkdown {
 
 	/** @var string CSS class for markdown code. */
@@ -63,7 +65,15 @@ class WikiMarkdown {
 				// Register link in the output object
 				$parser->getOutput()->addExternalLink($url);
 				// Create an external link
-				return Linker::makeExternalLink($cleanUrl, $text, true, $linkType, $parser->getExternalLinkAttribs($url), $parser->getTitle());
+				$linkRenderer = MediaWikiServices::getInstance()->getLinkRenderer();
+				return $linkRenderer->makeExternalLink(
+					$cleanUrl,
+					$text,
+					$parser->getTitle(),
+					$linkType,
+					$parser->getExternalLinkAttribs($url)
+				);
+
 			},
 			$out
 		);
@@ -83,7 +93,11 @@ class WikiMarkdown {
 				} else {
 					$refers[$anchor] = true;
 				}
-				return Linker::makeHeadline($matches[1], '>', $anchor, $matches[4], '');
+				return Html::rawElement(
+                                	'h' . min( 6, $matches[1]),
+                                	[ 'id' => $anchor ],
+                                	$matches[4]
+                        	);
 			},
 			$out
 		);
