@@ -9,7 +9,7 @@
 	"license-name": "MIT",
 	"type": "parserhook",
 	"requires": {
-		"MediaWiki": ">= 1.34"
+		"MediaWiki": ">= 1.43"
 	},
 	"MessagesDirs": {
 		"WikiMarkdown": [
@@ -49,11 +49,6 @@
 		},
 		"ParsedownExtendedParameters": {
 			"value": {
-				"math": {
-					"single_dollar": true
-				},
-				"sup": true,
-				"sub": true
 			}
 		}
 	},
